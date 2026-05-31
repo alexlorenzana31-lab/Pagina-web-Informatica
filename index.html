@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abastecedora Lorenzana</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#fff8e1;
+}
+
+header{
+background:#b71c1c;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+header h1{
+font-size:40px;
+}
+
+.menu{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+background:#ff6f00;
+padding:10px;
+}
+
+.menu button{
+background:#ffc107;
+border:none;
+margin:5px;
+padding:12px 18px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.menu button:hover{
+background:white;
+}
+
+.seccion{
+display:none;
+padding:30px;
+}
+
+.activa{
+display:block;
+}
+
+h2{
+color:#b71c1c;
+margin-bottom:15px;
+}
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card h3{
+color:#b71c1c;
+margin:10px;
+}
+
+.card p{
+padding:5px 15px;
+}
+
+.precio{
+font-size:22px;
+font-weight:bold;
+color:green;
+}
+
+.btn{
+background:#ff5722;
+color:white;
+border:none;
+padding:10px 15px;
+margin:10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#e64a19;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+#chatbox{
+height:250px;
+overflow-y:auto;
+border:1px solid #ccc;
+padding:10px;
+background:white;
+margin-bottom:10px;
+}
+
+.reseña{
+background:white;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+box-shadow:0 0 5px rgba(0,0,0,.2);
+}
+
+.sociales a{
+display:inline-block;
+margin:10px;
+padding:12px 20px;
+background:#25d366;
+color:white;
+text-decoration:none;
+border-radius:8px;
+}
+
+.facebook{
+background:#1877f2 !important;
+}
+
+.instagram{
+background:#e1306c !important;
+}
+
+footer{
+background:#b71c1c;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ABASTECEDORA LORENZANA</h1>
+<p>Productos cárnicos de cerdo frescos y de calidad</p>
+</header>
+
+<nav class="menu">
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('productos')">Productos</button>
+<button onclick="mostrar('promociones')">Promociones</button>
+<button onclick="mostrar('carrito')">Carrito</button>
+<button onclick="mostrar('cuenta')">Mi Cuenta</button>
+<button onclick="mostrar('chat')">Chat</button>
+<button onclick="mostrar('resenas')">Reseñas</button>
+<button onclick="mostrar('contacto')">Contacto</button>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio" class="seccion activa">
+
+<h2>Misión</h2>
+<p>
+Ofrecer productos cárnicos de cerdo frescos y de alta calidad,
+garantizando la satisfacción de nuestros clientes mediante precios
+competitivos y excelente atención.
+</p>
+
+<br>
+
+<h2>Visión</h2>
+<p>
+Ser la abastecedora líder en Guatemala, reconocida por la calidad
+de nuestros productos y la innovación en nuestros servicios.
+</p>
+
+<br>
+
+<h2>Objetivo General</h2>
+<p>
+Comercializar productos cárnicos de cerdo de alta calidad mediante
+una plataforma digital moderna y accesible.
+</p>
+
+<br>
+
+<h2>Objetivos Específicos</h2>
+
+<ul>
+<li>Brindar información clara sobre productos, precios y promociones.</li>
+<li>Facilitar la compra mediante carrito, registro de usuarios y atención en línea.</li>
+</ul>
+
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="seccion">
+
+<h2>Productos</h2>
+
+<div class="card-container">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+<h3>Lomo de Cerdo</h3>
+<p>Corte magro y suave para asados.</p>
+<p class="precio">Q45.00</p>
+<button class="btn" onclick="agregar('Lomo de Cerdo',45)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947">
+<h3>Costilla de Cerdo</h3>
+<p>Perfecta para barbacoas.</p>
+<p class="precio">Q38.00</p>
+<button class="btn" onclick="agregar('Costilla de Cerdo',38)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1558030006-450675393462">
+<h3>Chuleta de Cerdo</h3>
+<p>Jugosa y deliciosa.</p>
+<p class="precio">Q35.00</p>
+<button class="btn" onclick="agregar('Chuleta de Cerdo',35)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f">
+<h3>Pierna de Cerdo</h3>
+<p>Ideal para hornear.</p>
+<p class="precio">Q50.00</p>
+<button class="btn" onclick="agregar('Pierna de Cerdo',50)">Agregar</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROMOCIONES -->
+<section id="promociones" class="seccion">
+
+<h2>Promociones</h2>
+
+<h3>🔥 15% de descuento</h3>
+<p>En compras mayores a Q300.</p>
+
+<br>
+
+<h3>🔥 Combo Parrillero</h3>
+<p>2 kg de costilla + 1 kg de chuleta por Q95.</p>
+
+<br>
+
+<h3>🔥 Envío Gratis</h3>
+<p>Compras superiores a Q500.</p>
+
+</section>
+
+<!-- CARRITO -->
+<section id="carrito" class="seccion">
+
+<h2>Carrito de Compras</h2>
+
+<ul id="lista"></ul>
+
+<h3>Total: Q<span id="total">0</span></h3>
+
+<button class="btn" onclick="finalizarCompra()">Finalizar Compra</button>
+
+</section>
+
+<!-- CUENTA -->
+<section id="cuenta" class="seccion">
+
+<h2>Crear Usuario</h2>
+
+<input type="text" id="nombre" placeholder="Nombre Completo">
+
+<input type="email" id="correo" placeholder="Correo Electrónico">
+
+<input type="text" id="usuario" placeholder="Usuario">
+
+<input type="password" id="clave" placeholder="Contraseña">
+
+<button class="btn" onclick="registrar()">Registrarse</button>
+
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="seccion">
+
+<h2>Chat en Tiempo Real</h2>
+
+<div id="chatbox"></div>
+
+<input type="text" id="mensaje">
+
+<button class="btn" onclick="enviar()">Enviar</button>
+
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas" class="seccion">
+
+<h2>Reseñas</h2>
+
+<div class="reseña">
+⭐⭐⭐⭐⭐<br>
+Carlos Méndez<br>
+"Excelente calidad y servicio."
+</div>
+
+<div class="reseña">
+⭐⭐⭐⭐⭐<br>
+Ana López<br>
+"Los mejores precios de la zona."
+</div>
+
+<div class="reseña">
+⭐⭐⭐⭐⭐<br>
+José Ramírez<br>
+"Productos frescos y atención rápida."
+</div>
+
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="seccion">
+
+<h2>Redes Sociales</h2>
+
+<div class="sociales">
+
+<a href="https://wa.me/50212345678" target="_blank">
+WhatsApp
+</a>
+
+<a href="https://facebook.com" target="_blank" class="facebook">
+Facebook
+</a>
+
+<a href="https://instagram.com" target="_blank" class="instagram">
+Instagram
+</a>
+
+</div>
+
+</section>
+
+<footer>
+<h3>Abastecedora Lorenzana © 2026</h3>
+</footer>
+
+<script>
+
+function mostrar(id){
+
+let secciones=document.querySelectorAll(".seccion");
+
+secciones.forEach(sec=>{
+sec.style.display="none";
+});
+
+document.getElementById(id).style.display="block";
+}
+
+let total=0;
+
+function agregar(producto,precio){
+
+let lista=document.getElementById("lista");
+
+let item=document.createElement("li");
+
+item.innerHTML=producto+" - Q"+precio;
+
+lista.appendChild(item);
+
+total+=precio;
+
+document.getElementById("total").innerText=total;
+}
+
+function finalizarCompra(){
+alert("Compra realizada por Q"+total);
+}
+
+function registrar(){
+
+let usuario=document.getElementById("usuario").value;
+
+if(usuario==""){
+alert("Ingrese un usuario.");
+}
+else{
+alert("Usuario registrado correctamente.");
+}
+}
+
+function enviar(){
+
+let mensaje=document.getElementById("mensaje").value;
+
+if(mensaje!=""){
+
+let chat=document.getElementById("chatbox");
+
+chat.innerHTML += "<p><b>Cliente:</b> "+mensaje+"</p>";
+
+setTimeout(function(){
+
+chat.innerHTML += "<p><b>Asesor:</b> Gracias por comunicarte con Abastecedora Lorenzana. Pronto te atenderemos.</p>";
+
+},1000);
+
+document.getElementById("mensaje").value="";
+}
+}
+
+</script>
+
+</body>
+</html>
